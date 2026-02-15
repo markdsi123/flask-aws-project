@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Registration</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #4CAF50; color: white; border: none; cursor: pointer; font-size: 16px; margin: 5px 0; }
+        button:hover { background-color: #45a049; }
+        .login-btn { background-color: #2196F3; }
+        .login-btn:hover { background-color: #0b7dda; }
+        .message { padding: 10px; background-color: #f44336; color: white; margin-bottom: 15px; }
+        .button-group { margin-top: 15px; }
+    </style>
+</head>
+<body>
+    <h1>User Registration</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form action="/register" method="POST">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        
+        <label>First Name:</label>
+        <input type="text" name="firstname" required>
+        
+        <label>Last Name:</label>
+        <input type="text" name="lastname" required>
+        
+        <label>Email:</label>
+        <input type="email" name="email" required>
+        
+        <label>Address:</label>
+        <input type="text" name="address" required>
+        
+        <button type="submit">Register</button>
+    </form>
+    
+    <div class="button-group">
+        <button class="login-btn" onclick="window.location.href='/login'">Already have an account? Login</button>
+    </div>
+</body>
+</html>

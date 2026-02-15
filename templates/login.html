@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>User Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; box-sizing: border-box; }
+        button { width: 100%; padding: 12px; background-color: #2196F3; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #0b7dda; }
+        .message { padding: 10px; background-color: #f44336; color: white; margin-bottom: 15px; }
+        a { display: inline-block; margin-top: 15px; color: #2196F3; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>User Login</h1>
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    <form action="/login" method="POST">
+        <label>Username:</label>
+        <input type="text" name="username" required>
+        
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        
+        <button type="submit">Login</button>
+    </form>
+    <a href="/">Don't have an account? Register here</a>
+</body>
+</html>
